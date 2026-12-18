@@ -6,6 +6,8 @@ import voiceRoutes from './routes/voiceRoutes.js';
 import faqRoutes from './routes/faqRoutes.js';
 import emergencyRoutes from './routes/emergencyRoutes.js';
 import ticketRoutes from './routes/ticketRoutes.js';
+import whatsappRoutes from './routes/whatsappRoutes.js';
+import telephonyRoutes from './routes/telephonyRoutes.js';
 import { getWhatsAppStatus } from './integrations/whatsapp/whatsappService.js';
 import { getTelephonyStatus } from './integrations/telephony/callService.js';
 import { notFoundHandler, errorHandler } from './middleware/errorMiddleware.js';
@@ -40,6 +42,8 @@ app.use('/api/voice', voiceRoutes);
 app.use('/api/faqs', faqRoutes);
 app.use('/api/emergency', emergencyRoutes);
 app.use('/api/tickets', ticketRoutes);
+app.use('/api/whatsapp', whatsappRoutes);
+app.use('/api/telephony', telephonyRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
